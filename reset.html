@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevSahim — Nouveau mot de passe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="auth-box" style="width:100%;max-width:440px;display:grid;gap:1rem;background:var(--bg-surface);padding:1.5rem;border-radius:16px;">
+    <h1>Nouveau mot de passe</h1>
+    <form id="reset-form" style="display:grid;gap:0.8rem;">
+      <label for="new-password">Mot de passe</label>
+      <input id="new-password" type="password" minlength="6" required autocomplete="new-password" />
+      <label for="confirm-password">Confirmer le mot de passe</label>
+      <input id="confirm-password" type="password" minlength="6" required autocomplete="new-password" />
+      <button type="submit">Enregistrer</button>
+    </form>
+    <p id="reset-message" role="status"></p>
+    <a href="auth.html" class="admin-discrete">Retour à la connexion</a>
+  </main>
+  <script type="module" src="reset.js"></script>
+</body>
+</html>
