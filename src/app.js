@@ -50,7 +50,7 @@ function home() {
     <div class="eyebrow"><span class="dot"></span> PLATEFORME DEVSAHIM</div>
     <h1>Bienvenue sur <span>DevSahim.</span></h1>
     <p>Retrouvez les services de la plateforme dans un espace commun.</p>
-    <div class="actions"><a class="btn accent" href="#market">Explorer DevMarket ${icon("arrow",17)}</a></div>
+    <div class="actions"><a class="btn accent" href="#market">Explorer DevMarket ${icon("arrow",17)}</a> <a class="btn" href="./assets/boutique-demo/offre.html">Découvrir le pack boutique</a></div>
     </div><img class="hero-art" src="./assets/portal-motion.svg" alt=""></section>
     <section class="section"><div class="section-head"><div><h2>Nos services</h2><p>Explorez les modules de DevSahim.</p></div></div>
     <div class="split"><article class="panel stack"><span class="tag">Disponible</span><h2>DevMarket</h2>
