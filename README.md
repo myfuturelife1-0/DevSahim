@@ -47,6 +47,8 @@ La console est accessible à l’adresse `/admin/` du site. Elle dispose de sa p
 
 ## Déploiement
 
+Le suivi des objectifs est décrit dans [le guide de gestion](docs/gestion-mensuelle.md). Pour activer le rapport administrateur, appliquez `supabase/03-admin-report.sql` après les migrations précédentes. Le rapport affiche des commissions théoriques.
+
 Le fichier netlify.toml configure la compilation sur Netlify. Configurez les deux variables Supabase dans les paramètres de l’hébergeur. Le workflow GitHub Actions exécute les tests et la compilation à chaque modification.
 
 Avant ouverture publique, vérifiez les règles RLS avec deux vendeurs et un administrateur, les e-mails de confirmation et de récupération, ainsi que les commandes. Ajoutez une limitation des abus et définissez une politique de conservation des coordonnées clients. Aucun paiement en ligne n’est intégré. Les tests locaux ne vérifient pas une instance Supabase réelle.

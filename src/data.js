@@ -107,6 +107,16 @@ export const api = {
     if (demo) return read().shops;
     return unwrap(await (await db()).from("shops").select("*").order("created_at",{ascending:false}));
   },
+  async monthlyReport() {
+    const user=await this.session();
+    if (user?.role!=="admin") throw new Error("Accès refusé.");
+    if (demo) {
+      const orders=read().orders.filter(o=>o.status==="confirmed");
+      const sales=orders.reduce((n,o)=>n+o.total_amount_fcfa,0);
+      return { month_utc:new Date().toISOString().slice(0,7), confirmed_orders:orders.length, sales_fcfa:sales, commission_fcfa:Math.round(sales*.08) };
+    }
+    return unwrap(await (await db()).rpc("devsahim_monthly_report"));
+  },
   async updateShop(id, changes) {
     const user=await this.session(); if (user?.role!=="admin") throw new Error("Accès refusé.");
     if (demo) { const s=read(); const shop=s.shops.find(x=>x.id===id); if (!shop) throw new Error("Boutique introuvable."); Object.assign(shop,changes); write(s); }

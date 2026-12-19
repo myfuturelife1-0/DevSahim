@@ -1,5 +1,6 @@
 import { api, demo } from "./data.js";
-import { escapeHtml as e } from "./domain.js";
+import { escapeHtml as e, money } from "./domain.js";
+import { MONTHLY_TARGET, revenuePlan } from "./revenue.js";
 
 const app=document.getElementById("admin-app");
 function message(text) {
@@ -22,8 +23,21 @@ async function render() {
     return;
   }
   const shops=await api.admin();
+  let report=null;
+  try { report=await api.monthlyReport(); } catch { /* Migration non appliquée. */ }
+  const plan=revenuePlan(5000);
   app.innerHTML=`<div class="page-head"><h1 class="page-title">Administration DevSahim</h1>
     <p class="subtext">${e(user.email)}</p><button class="btn" id="logout-admin">Se déconnecter</button></div>
+    <section class="panel stack"><h2>Objectif mensuel</h2>
+      <strong class="price">${money(MONTHLY_TARGET)}</strong>
+      ${report?`<p class="muted">Mois UTC ${e(report.month_utc)} · ${e(report.confirmed_orders)} commande(s) confirmée(s)</p>
+        <progress max="${MONTHLY_TARGET}" value="${Math.min(MONTHLY_TARGET,Number(report.commission_fcfa)||0)}" aria-label="Progression des commissions"></progress>
+        <p>Commissions théoriques · ${money(report.commission_fcfa)} sur ${money(report.sales_fcfa)} de ventes confirmées.</p>`:
+        '<p class="notice">Rapport indisponible. Vérifiez la migration 03-admin-report.sql.</p>'}
+      <p class="notice">Les commissions calculées ne prouvent pas un encaissement. Vérifiez les paiements auprès des vendeurs.</p>
+      <label>Panier moyen estimé en FCFA<input id="average-order" type="number" min="1" step="1" value="5000"></label>
+      <p id="plan-result">À 8 %, objectif de ${money(plan.sales)} de ventes, soit environ ${plan.orders} commandes.</p>
+    </section>
     <section class="panel stack"><h2>Boutiques DevMarket</h2>
     ${shops.map(s=>`<div class="list-item"><div><strong>${e(s.name)}</strong><p class="muted">${e(s.slug)}</p></div>
       <div class="row"><select aria-label="Formule" data-plan="${e(s.id)}">${["starter","pro","vip"].map(p=>`<option ${p===s.plan?"selected":""}>${p}</option>`).join("")}</select>
@@ -51,5 +65,13 @@ app.addEventListener("click",ev=>{
 });
 app.addEventListener("change",ev=>{
   if (ev.target.dataset.plan) run(()=>api.updateShop(ev.target.dataset.plan,{plan:ev.target.value}));
+});
+app.addEventListener("input",ev=>{
+  if (ev.target.id!=="average-order") return;
+  const result=document.getElementById("plan-result");
+  try {
+    const plan=revenuePlan(Number(ev.target.value));
+    result.textContent=`À 8 %, objectif de ${money(plan.sales)} de ventes, soit environ ${plan.orders} commandes.`;
+  } catch { result.textContent="Saisissez un panier moyen valide."; }
 });
 render().catch(error=>message(error.message));
