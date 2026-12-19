@@ -15,6 +15,8 @@ Ouvrez http://127.0.0.1:8080. La configuration publique dans `src/config.js` rel
 
 ## Préparer Supabase
 
+Le projet configuré a reçu la migration des catégories et la restriction des fonctions vendeur. Les produits existants reçoivent la catégorie « Accessoires » par défaut. Le script `02-categories.sql` conserve ces changements pour les installations futures.
+
 1. Créez un projet Supabase et sauvegardez ses paramètres.
 2. Sur une base **neuve**, exécutez dans le SQL Editor `supabase/00-bootstrap.sql`, puis `supabase/market-orders.sql` et `supabase/02-categories.sql`.
 3. Sur une base existante, sauvegardez-la et vérifiez le schéma et les règles RLS avant toute migration. Le script de création est réservé aux bases neuves. Le script des commandes retire les droits directs d’écriture sur la table orders.
