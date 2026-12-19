@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { api, demo } from "../src/data.js";
+import { config } from "../src/config.js";
+config.supabaseUrl = "";
+config.supabaseKey = "";
+const { api, demo } = await import("../src/data.js");
 
 test("parcours de démonstration vendeur et commande", async () => {
   const storage=new Map();

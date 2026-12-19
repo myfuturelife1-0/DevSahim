@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { createServer } from "node:http";
 import { resolve, extname, sep } from "node:path";
+import { config } from "./src/config.js";
 
 const root = process.cwd();
 if (process.argv[2] === "build") {
@@ -8,8 +9,8 @@ if (process.argv[2] === "build") {
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   for (const file of ["index.html", "src", "assets"]) await cp(resolve(root, file), resolve(out, file), { recursive: true });
-  const url = process.env.SUPABASE_URL || "";
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY || "";
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || config.supabaseUrl;
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || config.supabaseKey;
   if (Boolean(url) !== Boolean(key)) throw new Error("Configurez les deux variables Supabase.");
   if (key && !key.startsWith("sb_publishable_") && key.split(".").length !== 3) throw new Error("Clé publique invalide.");
   if (key.startsWith("sb_secret_")) throw new Error("Clé secrète interdite.");

@@ -11,9 +11,9 @@ npm test
 npm start
 ```
 
-Ouvrez http://127.0.0.1:8080. Sans configuration, la plateforme fonctionne en démonstration locale. Les boutiques, commandes et sessions de démonstration restent dans le navigateur. Les accès vendeur et administrateur de démonstration ne donnent aucun accès à un serveur.
+Ouvrez http://127.0.0.1:8080. La configuration publique dans `src/config.js` relie DevSahim au projet Supabase rzzqcywrrdepgzemfqko. Pour une démonstration locale isolée, videz temporairement les deux valeurs de ce fichier. Les données de démonstration restent dans le navigateur.
 
-## Activer Supabase
+## Préparer Supabase
 
 1. Créez un projet Supabase et sauvegardez ses paramètres.
 2. Sur une base **neuve**, exécutez dans le SQL Editor `supabase/00-bootstrap.sql`, puis `supabase/market-orders.sql` et `supabase/02-categories.sql`.
@@ -28,7 +28,7 @@ export SUPABASE_PUBLISHABLE_KEY=sb_publishable_VOTRE_CLE
 npm run build
 ```
 
-Sous PowerShell, utilisez `$env:SUPABASE_URL="https://VOTRE_PROJET.supabase.co"` et `$env:SUPABASE_PUBLISHABLE_KEY="sb_publishable_VOTRE_CLE"`. Hébergez le dossier dist/ en HTTPS. Le client Supabase est chargé depuis esm.sh en mode connecté.
+Les variables de compilation peuvent remplacer la configuration publique par défaut. Les noms NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY sont également acceptés. Sous PowerShell, utilisez `$env:SUPABASE_URL="https://VOTRE_PROJET.supabase.co"` et `$env:SUPABASE_PUBLISHABLE_KEY="sb_publishable_VOTRE_CLE"`. Hébergez le dossier dist/ en HTTPS. Le client Supabase est chargé depuis esm.sh en mode connecté.
 
 ## Fonctionnalités
 
