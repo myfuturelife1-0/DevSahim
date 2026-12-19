@@ -98,3 +98,23 @@ textarea{resize:vertical;min-height:85px}
 @media(max-width:900px){.nav{gap:16px;padding:0 18px}.navlinks{gap:12px}.catalog{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{grid-template-columns:repeat(3,1fr)}.hero-copy{padding-left:26px}.wrap{padding:20px 18px 40px}}
 @media(max-width:650px){.nav{flex-wrap:wrap;gap:8px;padding:10px 14px}.brand{font-size:21px}.brand img{width:32px;height:32px}.navlinks{order:3;width:100%;height:34px;justify-content:space-around}.navactions{gap:5px}.navactions .btn{padding:8px;font-size:12px}.theme-select{max-width:85px;padding:8px 4px}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:24px 20px 0}.hero h1{letter-spacing:-1.6px}.hero-art{max-height:210px}.stats{grid-template-columns:1fr;gap:7px;margin-bottom:22px}.stat{padding:9px 12px}.categories{grid-template-columns:repeat(2,1fr)}.category{padding:9px;font-size:12px}.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-art{height:120px}.card-body{padding:10px}.card-body h3{font-size:15px}.price{font-size:16px}.split{grid-template-columns:1fr}.section-head{align-items:start}.wrap{padding:14px 12px 35px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Animations légères du portail */
+@keyframes hero-appear {
+  from { opacity:0; transform:translateY(12px) }
+  to { opacity:1; transform:translateY(0) }
+}
+@keyframes illustration-float {
+  0%,100% { transform:translateY(0) }
+  50% { transform:translateY(-7px) }
+}
+.hero-copy { animation:hero-appear .55s ease-out both }
+.hero-art { animation:illustration-float 7s ease-in-out 1s infinite }
+.card,.category,.btn,.panel { transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease }
+@media(hover:hover) and (pointer:fine) {
+  .card:hover,.category:hover { transform:translateY(-3px); box-shadow:0 12px 28px #20356718 }
+  .btn:hover { transform:translateY(-1px) }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}

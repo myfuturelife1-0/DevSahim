@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 360" fill="none">
+ <defs>
+  <linearGradient id="core" x2="1" y2="1"><stop stop-color="#83aaff"/><stop offset=".48" stop-color="#426bf1"/><stop offset="1" stop-color="#233d9d"/></linearGradient>
+  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#ff8097"/><stop offset="1" stop-color="#ed315a"/></linearGradient>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#829ee8" opacity=".35"/></pattern>
+ </defs>
+ <style>
+  .orbit{transform-origin:290px 180px;animation:orbit 24s linear infinite}
+  .float{animation:float 5s ease-in-out infinite}
+  .float2{animation:float 6s ease-in-out -2s infinite}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes float{50%{transform:translateY(-7px)}}
+  @media(prefers-reduced-motion:reduce){.orbit,.float,.float2{animation:none}}
+ </style>
+ <rect x="8" y="8" width="564" height="344" fill="url(#grid)"/>
+ <ellipse cx="290" cy="298" rx="170" ry="22" fill="#080f2a" opacity=".45"/>
+ <g stroke="#6384e0" opacity=".45">
+  <ellipse cx="290" cy="180" rx="208" ry="103" transform="rotate(-16 290 180)"/>
+  <ellipse cx="290" cy="180" rx="170" ry="74" transform="rotate(25 290 180)"/>
+  <path d="M100 269 482 83M116 82l368 203" stroke-dasharray="5 7"/>
+ </g>
+ <g class="orbit"><circle cx="290" cy="43" r="5" fill="#ff577c"/><circle cx="290" cy="317" r="4" fill="#8dafff"/></g>
+ <g class="float">
+  <path d="m222 125 73-30 73 30v94l-73 34-73-34z" fill="#223a91"/>
+  <path d="m222 125 73 32 73-32-73-30z" fill="#a4bdff"/>
+  <path d="m222 125 73 32v96l-73-34z" fill="url(#core)"/>
+  <path d="m295 157 73-32v94l-73 34z" fill="#304fbe"/>
+  <path d="m237 152 26 12q15 7 15 24t-15 10l-26-12zm10 15v14l15 7q6 3 6-5t-6-10z" fill="#e1ebff"/>
+  <circle cx="276" cy="157" r="5" fill="url(#edge)"/>
+ </g>
+ <g class="float2">
+  <rect x="52" y="117" width="139" height="58" rx="14" fill="#233766" stroke="#6787db"/>
+  <rect x="62" y="127" width="38" height="38" rx="10" fill="#385bc0"/>
+  <path d="M70 141h22l-2-6H72zm2 4v12h18v-12m-12 12v-9h6v9" stroke="#c7d8ff" stroke-width="2" stroke-linejoin="round"/>
+  <text x="109" y="151" fill="#dce7ff" font-family="system-ui,sans-serif" font-weight="700" font-size="13">DevMarket</text>
+ </g>
+ <g class="float">
+  <rect x="388" y="200" width="137" height="58" rx="14" fill="#392b56" stroke="#b25b83"/>
+  <rect x="398" y="210" width="38" height="38" rx="10" fill="url(#edge)"/>
+  <path d="m404 227 13-7 13 7-13 7zm5 4v6q8 5 16 0v-6" stroke="#ffe2e9" stroke-width="2" stroke-linejoin="round"/>
+  <text x="445" y="234" fill="#ffe2e9" font-family="system-ui,sans-serif" font-weight="700" font-size="13">DevSchool</text>
+ </g>
+</svg>
