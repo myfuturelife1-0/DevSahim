@@ -18,8 +18,8 @@ function header() {
     <a class="brand" href="#home"><img src="./assets/logo.svg" alt=""><b>Dev<span>Sahim</span></b></a>
     <nav class="navlinks" aria-label="Navigation principale">
       <a class="navlink${active("home")}" href="#home">Accueil</a>
-      <a class="navlink${active("market")}" href="#market">Market</a>
-      <a class="navlink${active("shops")}" href="#shops">Boutiques</a>
+      <a class="navlink${active("market")}" href="#market">DevMarket</a>
+      <a class="navlink${active("school")}" href="#school">DevSchool</a>
       <a class="navlink${active("seller")}" href="#seller">Espace vendeur</a>
     </nav>
     <div class="navactions"><select class="theme-select" id="theme" aria-label="Thème">
@@ -28,7 +28,7 @@ function header() {
     </div></div></header>`;
 }
 function footer() {
-  return `<footer class="footer"><span>© ${new Date().getFullYear()} DevSahim · Market africain</span><span>${demo?"Mode démonstration local":"Plateforme Market"} · <a href="#admin">Administration</a></span></footer>`;
+  return `<footer class="footer"><span>© ${new Date().getFullYear()} DevSahim</span><span>Plateforme DevSahim</span></footer>`;
 }
 function cards(products) {
   if (!products.length) return '<div class="empty">Aucun produit ne correspond à votre recherche.</div>';
@@ -47,21 +47,19 @@ function cards(products) {
 }
 function home() {
   return `<section class="hero"><div class="hero-copy">
-    <div class="eyebrow"><span class="dot"></span> ÉCOSYSTÈME DEVSAHIM</div>
-    <h1>Le marché africain <span>connecté.</span></h1>
-    <p>Découvrez les boutiques, explorez leurs produits et lancez votre activité sur DevSahim Market.</p>
-    <div class="actions"><a class="btn accent" href="#market">Explorer le Market ${icon("arrow",17)}</a>
-    <a class="btn secondary" href="#seller">${icon("shop",17)} Ouvrir ma boutique</a></div>
-    </div><img class="hero-art" src="./assets/market-hero.svg" alt="Illustration d’une boutique numérique"></section>
-    <section class="stats" aria-label="Aperçu du marché">
-    ${[["shop",catalog.shops.length+" boutiques","Boutiques actives"],["box",catalog.products.length+" produits","Au catalogue"],["phone","WhatsApp","Contact direct"]].map(([ic,t,s])=>`<div class="stat"><div class="stat-icon">${icon(ic,22)}</div><div><strong>${e(t)}</strong><small>${e(s)}</small></div></div>`).join("")}</section>
-    <section class="section"><div class="section-head"><div><h2>Explorer par catégorie</h2><p>Retrouvez rapidement ce qui vous intéresse.</p></div></div>
-    <div class="categories">${categories.map(c=>`<button class="category" data-category="${e(c.name)}"><span class="category-icon">${icon(c.icon)}</span>${e(c.name)}</button>`).join("")}</div></section>
-    <section class="section"><div class="section-head"><div><h2>Produits du Market</h2><p>Une sélection des articles disponibles.</p></div>
-    <a class="textlink" href="#market">Tout voir ${icon("arrow",16)}</a></div>${cards(catalog.products.slice(0,4))}</section>`;
+    <div class="eyebrow"><span class="dot"></span> PLATEFORME DEVSAHIM</div>
+    <h1>Bienvenue sur <span>DevSahim.</span></h1>
+    <p>Retrouvez les services de la plateforme dans un espace commun.</p>
+    <div class="actions"><a class="btn accent" href="#market">Explorer DevMarket ${icon("arrow",17)}</a></div>
+    </div><img class="hero-art" src="./assets/market-hero.svg" alt=""></section>
+    <section class="section"><div class="section-head"><div><h2>Nos services</h2><p>Explorez les modules de DevSahim.</p></div></div>
+    <div class="split"><article class="panel stack"><span class="tag">Disponible</span><h2>DevMarket</h2>
+    <p class="subtext">Boutiques, produits et commandes.</p><a class="btn primary" href="#market">Ouvrir DevMarket ${icon("arrow",16)}</a></article>
+    <article class="panel stack"><span class="tag">Bientôt</span><h2>DevSchool</h2>
+    <p class="subtext">Espace d’apprentissage et ressources numériques.</p><a class="btn" href="#school">Découvrir DevSchool</a></article></div></section>`;
 }
 function market() {
-  return `<div class="page-head"><div class="eyebrow muted">DEVSAHIM MARKET</div><h1 class="page-title">Catalogue</h1><p class="subtext">Explorez les produits des boutiques actives.</p></div>
+  return `<div class="page-head"><div class="eyebrow muted">DEVMARKET</div><h1 class="page-title">Catalogue</h1><p class="subtext">Explorez les produits des boutiques actives.</p></div>
   <div class="filters"><input id="search" type="search" placeholder="Rechercher un produit ou une boutique" aria-label="Rechercher" value="${e(filter)}">
   <select id="category" aria-label="Catégorie"><option value="">Toutes les catégories</option>${categories.map(c=>`<option ${category===c.name?"selected":""}>${e(c.name)}</option>`).join("")}</select></div>
   <div id="results">${filtered()}</div>`;
@@ -86,7 +84,7 @@ function authPage() {
   if (demo) return `<section class="panel narrow stack"><h1>Accès de démonstration</h1>
     <p class="notice">Les données sont enregistrées uniquement dans ce navigateur. Configurez Supabase pour les comptes réels.</p>
     <button class="btn primary" data-demo="seller">Entrer comme vendeur</button>
-    <button class="btn" data-demo="admin">Entrer comme administrateur</button></section>`;
+    </section>`;
   return `<section class="panel narrow stack"><h1>Mon compte</h1><p class="subtext">Connectez-vous ou créez votre compte vendeur.</p>
     <form id="auth-form"><label>E-mail<input name="email" type="email" required autocomplete="email"></label>
     <label>Mot de passe<input name="password" type="password" minlength="6" autocomplete="current-password"></label>
@@ -97,7 +95,7 @@ function authPage() {
 function account() {
   if (!user) return authPage();
   return `<section class="panel narrow stack"><h1>Mon compte</h1><p>${e(user.email)}</p>
-  <a class="btn primary" href="#seller">Espace vendeur</a>${user.role==="admin"?'<a class="btn" href="#admin">Administration</a>':""}
+  <a class="btn primary" href="#seller">Espace vendeur</a>
   <button class="btn" id="logout">Se déconnecter</button></section>`;
 }
 async function seller() {
@@ -120,15 +118,6 @@ async function seller() {
   <p class="muted">${e(o.buyer_phone)} · ${e(o.quantity)} article(s) · ${money(o.total_amount_fcfa)} · ${e(o.status)}</p></div>
   ${o.status==="pending"?`<div class="row"><button class="btn primary" data-status="confirmed" data-id="${e(o.id)}">Confirmer</button><button class="btn" data-status="cancelled" data-id="${e(o.id)}">Annuler</button></div>`:""}</div>`).join("")||'<p class="muted">Aucune commande.</p>'}</section>`;
 }
-async function adminPage() {
-  if (user?.role!=="admin") return '<section class="panel narrow stack"><h1>Administration</h1><p>Accès réservé aux administrateurs.</p><a class="btn primary" href="#auth">Connexion</a></section>';
-  const shops=await api.admin();
-  return `<div class="page-head"><h1 class="page-title">Administration</h1><p class="subtext">Gestion des boutiques et des formules.</p></div>
-  <section class="panel stack">${shops.map(s=>`<div class="list-item"><div><strong>${e(s.name)}</strong><p class="muted">${e(s.slug)} · ${s.is_active?"Active":"Inactive"}</p></div>
-  <div class="row"><select aria-label="Formule" data-plan="${e(s.id)}">${["starter","pro","vip"].map(p=>`<option ${p===s.plan?"selected":""}>${p}</option>`).join("")}</select>
-  <button class="btn" data-feature="${e(s.id)}" data-value="${!s.is_featured}">${s.is_featured?"Retirer de la une":"Mettre en avant"}</button>
-  <button class="btn" data-active="${e(s.id)}" data-value="${!s.is_active}">${s.is_active?"Désactiver":"Activer"}</button></div></div>`).join("")}</section>`;
-}
 let generation=0;
 async function render() {
   const version=++generation;
@@ -139,13 +128,13 @@ async function render() {
     let content;
     if (new URLSearchParams(location.search).get("mode")==="reset") content='<section class="panel narrow stack"><h1>Nouveau mot de passe</h1><form id="reset-form"><label>Mot de passe<input name="password" type="password" minlength="6" required></label><button class="btn primary">Enregistrer</button></form></section>';
     else if (path==="home") content=home();
+    else if (path==="school") content='<section class="panel narrow stack"><span class="tag">Bientôt</span><h1>DevSchool</h1><p class="subtext">Le module de formation est en préparation.</p><a class="btn" href="#home">Retour à DevSahim</a></section>';
     else if (path==="market") content=market();
     else if (path==="shops") content=shopsPage();
     else if (path.startsWith("shop/")) content=shopPage(decodeURIComponent(path.slice(5)));
     else if (path==="auth") content=authPage();
     else if (path==="account") content=account();
     else if (path==="seller") content=await seller();
-    else if (path==="admin") content=await adminPage();
     else content='<p class="empty">Page introuvable. <a href="#home">Retour à l’accueil</a></p>';
     if (version===generation) main.innerHTML=content;
   } catch (error) { if (version===generation) main.innerHTML=`<p class="empty">${e(error.message||"Chargement impossible.")}</p>`; }
@@ -186,7 +175,6 @@ document.addEventListener("change",async ev=>{
   const el=ev.target;
   if (el.id==="theme") { document.documentElement.dataset.theme=el.value; localStorage.setItem("ds-theme",el.value); }
   if (el.id==="category") { category=el.value; document.getElementById("results").innerHTML=filtered(); }
-  if (el.dataset.plan) await update(()=>api.updateShop(el.dataset.plan,{plan:el.value}));
 });
 document.addEventListener("input",ev=>{ if (ev.target.id==="search") { filter=ev.target.value; document.getElementById("results").innerHTML=filtered(); } });
 async function update(fn) { try { await fn(); await refresh(); notify("Modification enregistrée."); } catch(error) { notify(error.message); await render(); } }
@@ -194,12 +182,10 @@ document.addEventListener("click",async ev=>{
   const el=ev.target.closest("button"); if (!el) return;
   if (el.dataset.category) { category=el.dataset.category; filter=""; go("market"); }
   if (el.dataset.order) orderDialog(el.dataset.order);
-  if (el.dataset.demo) { await api.auth(el.dataset.demo); await refresh(); go(el.dataset.demo==="admin"?"admin":"seller"); }
+  if (el.dataset.demo) { await api.auth(el.dataset.demo); await refresh(); go("seller"); }
   if (el.id==="logout") { await api.logout(); await refresh(); go("home"); }
   if (el.dataset.delete && confirm("Supprimer ce produit ?")) await update(()=>api.deleteProduct(el.dataset.delete));
   if (el.dataset.status) await update(()=>api.updateOrder(el.dataset.id,el.dataset.status));
-  if (el.dataset.feature) await update(()=>api.updateShop(el.dataset.feature,{is_featured:el.dataset.value==="true"}));
-  if (el.dataset.active) await update(()=>api.updateShop(el.dataset.active,{is_active:el.dataset.value==="true"}));
 });
 document.addEventListener("submit",async ev=>{
   const form=ev.target;

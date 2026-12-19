@@ -8,7 +8,7 @@ if (process.argv[2] === "build") {
   const out = resolve(root, "dist");
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
-  for (const file of ["index.html", "src", "assets"]) await cp(resolve(root, file), resolve(out, file), { recursive: true });
+  for (const file of ["index.html", "src", "assets", "admin"]) await cp(resolve(root, file), resolve(out, file), { recursive: true });
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || config.supabaseUrl;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || config.supabaseKey;
   if (Boolean(url) !== Boolean(key)) throw new Error("Configurez les deux variables Supabase.");
@@ -23,8 +23,8 @@ if (process.argv[2] === "build") {
   createServer(async (req, res) => {
     try {
       const path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      if (path !== "/" && path !== "/index.html" && !path.startsWith("/src/") && !path.startsWith("/assets/")) throw new Error();
-      const file = resolve(base, "." + (path === "/" ? "/index.html" : path));
+      if (path !== "/" && path !== "/index.html" && path !== "/admin/" && path !== "/admin/index.html" && !path.startsWith("/src/") && !path.startsWith("/assets/")) throw new Error();
+      const file = resolve(base, "." + (path === "/" ? "/index.html" : path === "/admin/" ? "/admin/index.html" : path));
       if (!file.startsWith(base + sep)) throw new Error();
       const data = await readFile(file);
       res.writeHead(200, { "Content-Type": mime[extname(file)] || "application/octet-stream", "X-Content-Type-Options": "nosniff" });

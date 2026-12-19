@@ -23,7 +23,10 @@ let client;
 async function db() {
   if (!client) {
     const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-    client = createClient(config.supabaseUrl, config.supabaseKey);
+    const adminArea = /\/admin(?:\/index\.html|\/)?$/.test(location.pathname);
+    client = createClient(config.supabaseUrl, config.supabaseKey, adminArea
+      ? { auth: { storageKey: "devsahim-admin-auth" } }
+      : {});
   }
   return client;
 }

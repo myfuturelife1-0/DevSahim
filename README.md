@@ -1,6 +1,6 @@
 # DevSahim
 
-Marketplace francophone pour présenter des boutiques, publier des produits et recevoir des commandes en FCFA.
+DevSahim est le portail principal. DevMarket regroupe les boutiques, produits et commandes en FCFA. DevSchool est le module de formation en préparation.
 
 ## Démarrer
 
@@ -40,6 +40,10 @@ Les variables de compilation peuvent remplacer la configuration publique par dé
 - Commandes avec prix et commission de 8 % calculés côté serveur, suivi vendeur et lien WhatsApp.
 - Administration des formules, de la visibilité et des mises en avant.
 - Interface adaptative et navigation au clavier.
+
+## Administration
+
+La console est accessible à l’adresse `/admin/` du site. Elle dispose de sa propre session navigateur et demande un compte dont le profil Supabase porte le rôle `admin`. Les règles RLS et les contrôles SQL protègent les opérations sur la base. L’adresse de la console et son code HTML restent publics sur un hébergement statique. La séparation de la session et de l’interface ne remplace pas les contrôles côté serveur.
 
 ## Déploiement
 
