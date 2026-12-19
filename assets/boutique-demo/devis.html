@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Demander un devis · DevSahim</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#17243b;font:16px/1.5 system-ui,sans-serif}
+    main{max-width:640px;margin:28px auto;background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 35px #17314a18}
+    header{padding:26px;background:linear-gradient(120deg,#172b55,#334e99);color:white}
+    h1{font-size:clamp(28px,5vw,40px);margin:8px 0}section{padding:26px}form{display:grid;gap:16px}
+    label{display:grid;gap:5px;font-weight:650}input,textarea,button{font:inherit}
+    input,textarea{width:100%;border:1px solid #a8b5cb;border-radius:10px;padding:11px;background:white;color:#17243b}
+    button{background:#23479e;color:white;border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}a{color:#23479e}small{color:#52627b}.trap{display:none}
+    :focus-visible{outline:3px solid #e9a431;outline-offset:2px}
+    @media(max-width:640px){main{margin:0;border-radius:0}}
+  </style>
+</head>
+<body><main>
+  <header><b>DevSahim</b><h1>Demander un devis</h1><p>Pack boutique digitale · 20 000 FCFA</p></header>
+  <section>
+    <p>Indiquez comment vous joindre et présentez brièvement votre boutique.</p>
+    <form name="devis-boutique" method="POST" action="/assets/boutique-demo/merci.html" data-netlify="true" netlify-honeypot="bot-field" id="quote">
+      <input type="hidden" name="form-name" value="devis-boutique">
+      <p class="trap" aria-hidden="true"><label>Ne pas remplir<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Nom de la boutique<input name="boutique" maxlength="120" required></label>
+      <label>WhatsApp ou e-mail de contact<input name="contact" maxlength="160" required></label>
+      <label>Votre projet<textarea name="projet" rows="4" maxlength="1000" placeholder="Type de produits, ville, besoins…" required></textarea></label>
+      <small>Ces informations servent à répondre à votre demande de devis.</small>
+      <button id="send" disabled>Envoyer ma demande</button>
+      <small id="status" role="status">Le formulaire attend la configuration de son service d’envoi.</small>
+    </form>
+    <p><a href="offre.html">Retour à l’offre</a></p>
+  </section>
+</main>
+<script>
+  const form = document.getElementById('quote');
+  if (!form.hasAttribute('data-netlify')) {
+    document.getElementById('send').disabled = false;
+    document.getElementById('status').textContent = 'Votre demande sera transmise à DevSahim.';
+  }
+</script>
+</body></html>
